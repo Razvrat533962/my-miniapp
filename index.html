@@ -6,61 +6,92 @@
   <title>Мой Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: -apple-system, sans-serif;
       background: #1a0033;
       color: #e0b3ff;
-      padding: 20px;
-      text-align: center;
       margin: 0;
       min-height: 100vh;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
     }
     h1 {
       text-shadow: 0 0 15px #b84dff;
+      margin-bottom: 5px;
     }
-    button {
-      padding: 12px 24px;
+    p.subtitle {
+      margin-top: 0;
+      margin-bottom: 25px;
+      color: #c48cff;
+      font-size: 14px;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 320px;
+    }
+    .service-btn {
+      padding: 16px 20px;
       font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      background: #9d00ff;
+      border: 2px solid #9d00ff;
+      border-radius: 12px;
+      background: rgba(157, 0, 255, 0.15);
       color: #ffffff;
       cursor: pointer;
-      margin-top: 20px;
-      box-shadow: 0 0 15px #9d00ff, 0 0 30px #9d00ff;
+      box-shadow: 0 0 12px #9d00ff;
       transition: 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
     }
-    button:active {
-      transform: scale(0.95);
+    .service-btn .stars {
+      color: #ffd700;
+      font-size: 14px;
+      text-shadow: 0 0 8px #ffd700;
+    }
+    .service-btn:active {
+      transform: scale(0.97);
       box-shadow: 0 0 25px #b84dff, 0 0 50px #b84dff;
+      background: rgba(157, 0, 255, 0.35);
     }
   </style>
 </head>
 <body>
-  <h1>Привет из Mini App! 👋</h1>
-  <p id="user-info">Загрузка...</p>
-  <button onclick="showAlert()">Нажми меня</button>
+  <h1>Услуги 🔮</h1>
+  <p class="subtitle">Выбери услугу — откроется чат</p>
+
+  <div class="buttons">
+    <button class="service-btn" onclick="openChat('Докс')">
+      <span>Докс</span>
+      <span class="stars">50 ⭐</span>
+    </button>
+    <button class="service-btn" onclick="openChat('Сват')">
+      <span>Сват</span>
+      <span class="stars">250 ⭐</span>
+    </button>
+    <button class="service-btn" onclick="openChat('Снос')">
+      <span>Снос</span>
+      <span class="stars">100 ⭐</span>
+    </button>
+    <button class="service-btn" onclick="openChat('Написание ботов/Скриптов')">
+      <span>Написание ботов/Скриптов</span>
+      <span class="stars">500 ⭐</span>
+    </button>
+  </div>
 
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
 
-    const user = tg.initDataUnsafe?.user;
-    if (user) {
-      document.getElementById('user-info').textContent =
-        `Ты: ${user.first_name} ${user.last_name || ''}`;
-    } else {
-      document.getElementById('user-info').textContent =
-        'Открой меня через Telegram-бота';
-    }
-
-    function showAlert() {
-      tg.showAlert('Кнопка работает! 🎉');
+    function openChat(service) {
+      tg.openTelegramLink('https://t.me/RaZvRaTpov');
     }
   </script>
 </body>
