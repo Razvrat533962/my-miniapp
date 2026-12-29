@@ -39,13 +39,16 @@ h1{text-align:center;font-size:21px;text-shadow:0 0 18px var(--ac2),0 0 36px var
 .cat.open .cat-h .ar{transform:rotate(180deg)}
 .cat.open .cat-h{border-bottom:1px solid var(--br)}
 .cat-b{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.cat.open .cat-b{max-height:800px}
-.sbtn{width:100%;padding:13px 14px;font-size:13.5px;border:none;border-bottom:1px solid var(--br);background:transparent;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;transition:.2s}
+.cat.open .cat-b{max-height:1200px}
+.sbtn{width:100%;padding:12px 14px;font-size:13.5px;border:none;border-bottom:1px solid var(--br);background:transparent;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;transition:.2s;text-align:left}
 .sbtn:last-child{border-bottom:none}
 .sbtn:active{background:rgba(157,0,255,.25)}
-.sbtn .l{display:flex;align-items:center;gap:9px;text-align:left}
-.sbtn .ic{font-size:17px}
-.sbtn .st{color:#ffd700;font-size:12.5px;text-shadow:0 0 8px #ffd700;white-space:nowrap;margin-left:8px}
+.sbtn .l{display:flex;align-items:flex-start;gap:9px;text-align:left;flex:1;min-width:0}
+.sbtn .ic{font-size:17px;flex-shrink:0}
+.sbtn .l .info{display:flex;flex-direction:column;min-width:0}
+.sbtn .l .name{font-size:13.5px;color:var(--text);font-weight:600}
+.sbtn .l .desc{font-size:10.5px;color:var(--dim);font-weight:400;margin-top:2px;line-height:1.35;white-space:normal;word-break:break-word}
+.sbtn .st{color:#ffd700;font-size:12.5px;text-shadow:0 0 8px #ffd700;white-space:nowrap;margin-left:8px;flex-shrink:0}
 .fg{margin-bottom:13px}
 .fg label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;font-weight:600}
 .fg input,.fg textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--br);background:rgba(0,0,0,.25);color:var(--text);font-size:14px;font-family:inherit;outline:none}
@@ -102,33 +105,33 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 <div class="cat open" onclick="catToggle(this)">
 <div class="cat-h">🔍 OSINT / Пробив <span class="ar">▼</span></div>
 <div class="cat-b">
-<button class="sbtn" onclick="pick('Проверка номера')"><span class="l"><span class="ic">📞</span><span>Проверка номера</span></span><span class="st">100 ⭐</span></button>
-<button class="sbtn" onclick="pick('Проверка авто / VIN')"><span class="l"><span class="ic">🚗</span><span>Проверка авто / VIN</span></span><span class="st">100 ⭐</span></button>
-<button class="sbtn" onclick="pick('Поиск по фото (OSINT)')"><span class="l"><span class="ic">📸</span><span>Поиск по фото</span></span><span class="st">150 ⭐</span></button>
-<button class="sbtn" onclick="pick('Анализ соцсетей')"><span class="l"><span class="ic">🔍</span><span>Анализ соцсетей</span></span><span class="st">200 ⭐</span></button>
-<button class="sbtn" onclick="pick('Деанон по номеру / почте')"><span class="l"><span class="ic">🕵️</span><span>Деанон по номеру/почте</span></span><span class="st">150 ⭐</span></button>
-<button class="sbtn" onclick="pick('Чистка негатива / удаление отзывов')"><span class="l"><span class="ic">🧹</span><span>Чистка негатива</span></span><span class="st">200 ⭐</span></button>
-<button class="sbtn" onclick="pick('Защита аккаунта / аудит безопасности')"><span class="l"><span class="ic">🛡️</span><span>Защита аккаунта</span></span><span class="st">300 ⭐</span></button>
-<button class="sbtn" onclick="pick('Консультация')"><span class="l"><span class="ic">💬</span><span>Консультация</span></span><span class="st">50 ⭐</span></button>
+<button class="sbtn" onclick="pick('Проверка номера')"><span class="l"><span class="ic">📞</span><span class="info"><span class="name">Проверка номера</span><span class="desc">Информация о владельце, регион, оператор, история</span></span></span><span class="st">100 ⭐</span></button>
+<button class="sbtn" onclick="pick('Проверка авто / VIN')"><span class="l"><span class="ic">🚗</span><span class="info"><span class="name">Проверка авто / VIN</span><span class="desc">История авто, пробег, ДТП, залоги, владельцы</span></span></span><span class="st">100 ⭐</span></button>
+<button class="sbtn" onclick="pick('Поиск по фото (OSINT)')"><span class="l"><span class="ic">📸</span><span class="info"><span class="name">Поиск по фото</span><span class="desc">Поиск источника и профилей по изображению</span></span></span><span class="st">150 ⭐</span></button>
+<button class="sbtn" onclick="pick('Анализ соцсетей')"><span class="l"><span class="ic">🔍</span><span class="info"><span class="name">Анализ соцсетей</span><span class="desc">Сбор и анализ открытых данных по аккаунтам</span></span></span><span class="st">200 ⭐</span></button>
+<button class="sbtn" onclick="pick('Деанон по номеру / почте')"><span class="l"><span class="ic">🕵️</span><span class="info"><span class="name">Деанон</span><span class="desc">Установление личности по номеру или почте</span></span></span><span class="st">150 ⭐</span></button>
+<button class="sbtn" onclick="pick('Чистка негатива')"><span class="l"><span class="ic">🧹</span><span class="info"><span class="name">Чистка негатива</span><span class="desc">Удаление негативных отзывов и упоминаний</span></span></span><span class="st">200 ⭐</span></button>
+<button class="sbtn" onclick="pick('Защита аккаунта')"><span class="l"><span class="ic">🛡️</span><span class="info"><span class="name">Защита аккаунта</span><span class="desc">Аудит безопасности и рекомендации по защите</span></span></span><span class="st">300 ⭐</span></button>
+<button class="sbtn" onclick="pick('Консультация')"><span class="l"><span class="ic">💬</span><span class="info"><span class="name">Консультация</span><span class="desc">Разбор вопроса и план действий</span></span></span><span class="st">50 ⭐</span></button>
 </div>
 </div>
 
 <div class="cat" onclick="catToggle(this)">
 <div class="cat-h">🤖 Боты / Скрипты <span class="ar">▼</span></div>
 <div class="cat-b">
-<button class="sbtn" onclick="pick('Бот для автопостинга')"><span class="l"><span class="ic">📢</span><span>Бот для автопостинга</span></span><span class="st">400 ⭐</span></button>
-<button class="sbtn" onclick="pick('Инвайтер / рассылка')"><span class="l"><span class="ic">📨</span><span>Инвайтер / рассылка</span></span><span class="st">300 ⭐</span></button>
-<button class="sbtn" onclick="pick('Админ-бот для канала')"><span class="l"><span class="ic">⚙️</span><span>Админ-бот для канала</span></span><span class="st">400 ⭐</span></button>
-<button class="sbtn" onclick="pick('Доработка существующего бота')"><span class="l"><span class="ic">🧩</span><span>Доработка бота</span></span><span class="st">200 ⭐</span></button>
-<button class="sbtn" onclick="pick('Хостинг и настройка сервера')"><span class="l"><span class="ic">🖥️</span><span>Хостинг и сервер</span></span><span class="st">250 ⭐</span></button>
+<button class="sbtn" onclick="pick('Бот для автопостинга')"><span class="l"><span class="ic">📢</span><span class="info"><span class="name">Бот для автопостинга</span><span class="desc">Автоматическая публикация контента в канал</span></span></span><span class="st">400 ⭐</span></button>
+<button class="sbtn" onclick="pick('Инвайтер / рассылка')"><span class="l"><span class="ic">📨</span><span class="info"><span class="name">Инвайтер / рассылка</span><span class="desc">Массовое приглашение и рассылка сообщений</span></span></span><span class="st">300 ⭐</span></button>
+<button class="sbtn" onclick="pick('Админ-бот для канала')"><span class="l"><span class="ic">⚙️</span><span class="info"><span class="name">Админ-бот</span><span class="desc">Управление каналом: посты, фильтры, статистика</span></span></span><span class="st">400 ⭐</span></button>
+<button class="sbtn" onclick="pick('Доработка бота')"><span class="l"><span class="ic">🧩</span><span class="info"><span class="name">Доработка бота</span><span class="desc">Добавление функций или исправление ошибок</span></span></span><span class="st">200 ⭐</span></button>
+<button class="sbtn" onclick="pick('Хостинг и сервер')"><span class="l"><span class="ic">🖥️</span><span class="info"><span class="name">Хостинг и сервер</span><span class="desc">Настройка и запуск бота на сервере</span></span></span><span class="st">250 ⭐</span></button>
 </div>
 </div>
 
 <div class="cat" onclick="catToggle(this)">
 <div class="cat-h">⚡ Премиум <span class="ar">▼</span></div>
 <div class="cat-b">
-<button class="sbtn" onclick="pick('Пакет «Полный OSINT»')"><span class="l"><span class="ic">📦</span><span>Пакет «Полный OSINT»</span></span><span class="st">500 ⭐</span></button>
-<button class="sbtn" onclick="pick('Индивидуальный скрипт под задачу')"><span class="l"><span class="ic">⚡</span><span>Индивидуальный скрипт</span></span><span class="st">700 ⭐</span></button>
+<button class="sbtn" onclick="pick('Пакет «Полный OSINT»')"><span class="l"><span class="ic">📦</span><span class="info"><span class="name">Пакет «Полный OSINT»</span><span class="desc">Комплексная проверка: докс + сват + анализ</span></span></span><span class="st">500 ⭐</span></button>
+<button class="sbtn" onclick="pick('Индивидуальный скрипт')"><span class="l"><span class="ic">⚡</span><span class="info"><span class="name">Индивидуальный скрипт</span><span class="desc">Скрипт под твою конкретную задачу</span></span></span><span class="st">700 ⭐</span></button>
 </div>
 </div>
 
