@@ -23,29 +23,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 1.5s infinite}
 @keyframes blink{50%{opacity:.4}}
 .tbtn{background:transparent;border:1px solid var(--br);color:var(--text);font-size:17px;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.done{margin-bottom:14px;padding:9px 12px;background:linear-gradient(135deg,rgba(74,222,128,.15),rgba(157,0,255,.15));border:1px solid rgba(74,222,128,.4);border-radius:12px;text-align:center;font-size:12.5px;color:#c6ffd9;font-weight:600;text-shadow:0 0 8px rgba(74,222,128,.5)}
+.done{margin-bottom:12px;padding:9px 12px;background:linear-gradient(135deg,rgba(74,222,128,.15),rgba(157,0,255,.15));border:1px solid rgba(74,222,128,.4);border-radius:12px;text-align:center;font-size:12.5px;color:#c6ffd9;font-weight:600}
 .done span{color:#4ade80;font-weight:800;font-size:15px}
-.tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--card);border:1px solid var(--br);border-radius:12px;padding:4px;overflow-x:auto}
-.tab{flex:1;min-width:62px;padding:8px 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--dim);border-radius:9px;cursor:pointer;border:none;background:transparent;transition:.2s;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--card);border:1px solid var(--br);border-radius:12px;padding:4px}
+.tab{flex:1;padding:8px 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--dim);border-radius:9px;cursor:pointer;border:none;background:transparent;transition:.2s}
 .tab.active{background:var(--ac);color:#fff;box-shadow:0 0 12px var(--ac)}
 .panel{display:none;animation:fade .3s ease}
 .panel.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-h1{text-align:center;font-size:22px;text-shadow:0 0 18px var(--ac2),0 0 36px var(--ac);margin:0 0 4px;letter-spacing:.5px}
-.sub{text-align:center;margin:0 0 16px;color:var(--dim);font-size:12.5px}
-.btns{display:flex;flex-direction:column;gap:12px}
-.sbtn{position:relative;padding:15px 14px;font-size:14px;border:2px solid transparent;border-radius:14px;color:#fff;cursor:pointer;transition:all .2s ease;display:flex;justify-content:space-between;align-items:center;font-weight:600;overflow:hidden;opacity:0;transform:translateY(10px);box-shadow:0 0 14px rgba(157,0,255,.5);animation:glow 3s ease-in-out infinite}
-.sbtn.show{opacity:1;transform:translateY(0);transition:opacity .4s,transform .4s}
-.sbtn:nth-child(1){animation-delay:0s}.sbtn:nth-child(2){animation-delay:.3s}.sbtn:nth-child(3){animation-delay:.6s}.sbtn:nth-child(4){animation-delay:.9s}
-@keyframes glow{0%,100%{box-shadow:0 0 12px rgba(157,0,255,.5)}50%{box-shadow:0 0 24px rgba(184,77,255,.95),0 0 40px rgba(157,0,255,.5)}}
-.sbtn:active{transform:scale(.96)}
-.sbtn .l{display:flex;align-items:center;gap:10px;text-align:left}
-.sbtn .ic{font-size:20px}
-.sbtn .st{color:#ffd700;font-size:13px;text-shadow:0 0 8px #ffd700;white-space:nowrap;margin-left:8px}
-.g1{background:linear-gradient(135deg,#6a00b8,#b84dff)}
-.g2{background:linear-gradient(135deg,#0044b8,#4d9dff)}
-.g3{background:linear-gradient(135deg,#b8004d,#ff4d7d)}
-.g4{background:linear-gradient(135deg,#00b86a,#4dffb8)}
+h1{text-align:center;font-size:21px;text-shadow:0 0 18px var(--ac2),0 0 36px var(--ac);margin:0 0 4px}
+.sub{text-align:center;margin:0 0 14px;color:var(--dim);font-size:12px}
+.cat{margin-bottom:10px;background:var(--card);border:1px solid var(--br);border-radius:12px;overflow:hidden}
+.cat-h{padding:13px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--text);transition:.2s}
+.cat-h .ar{transition:.25s;font-size:11px;color:var(--ac2)}
+.cat.open .cat-h .ar{transform:rotate(180deg)}
+.cat.open .cat-h{border-bottom:1px solid var(--br)}
+.cat-b{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.cat.open .cat-b{max-height:800px}
+.sbtn{width:100%;padding:13px 14px;font-size:13.5px;border:none;border-bottom:1px solid var(--br);background:transparent;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;transition:.2s}
+.sbtn:last-child{border-bottom:none}
+.sbtn:active{background:rgba(157,0,255,.25)}
+.sbtn .l{display:flex;align-items:center;gap:9px;text-align:left}
+.sbtn .ic{font-size:17px}
+.sbtn .st{color:#ffd700;font-size:12.5px;text-shadow:0 0 8px #ffd700;white-space:nowrap;margin-left:8px}
 .fg{margin-bottom:13px}
 .fg label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;font-weight:600}
 .fg input,.fg textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--br);background:rgba(0,0,0,.25);color:var(--text);font-size:14px;font-family:inherit;outline:none}
@@ -97,22 +97,51 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 </div>
 <div class="panel active" id="p-services">
 <h1>Услуги 🔮</h1>
-<p class="sub">Выбери услугу — откроется форма заказа</p>
-<div class="btns">
-<button class="sbtn g1" onclick="pick('Докс')"><span class="l"><span class="ic">👁️</span><span>Докс</span></span><span class="st">50 ⭐</span></button>
-<button class="sbtn g2" onclick="pick('Сват')"><span class="l"><span class="ic">🔗</span><span>Сват</span></span><span class="st">250 ⭐</span></button>
-<button class="sbtn g3" onclick="pick('Снос')"><span class="l"><span class="ic">💣</span><span>Снос</span></span><span class="st">100 ⭐</span></button>
-<button class="sbtn g4" onclick="pick('Написание ботов/Скриптов')"><span class="l"><span class="ic">🤖</span><span>Боты/Скрипты</span></span><span class="st">500 ⭐</span></button>
+<p class="sub">Нажми на категорию — откроются услуги</p>
+
+<div class="cat open" onclick="catToggle(this)">
+<div class="cat-h">🔍 OSINT / Пробив <span class="ar">▼</span></div>
+<div class="cat-b">
+<button class="sbtn" onclick="pick('Проверка номера')"><span class="l"><span class="ic">📞</span><span>Проверка номера</span></span><span class="st">100 ⭐</span></button>
+<button class="sbtn" onclick="pick('Проверка авто / VIN')"><span class="l"><span class="ic">🚗</span><span>Проверка авто / VIN</span></span><span class="st">100 ⭐</span></button>
+<button class="sbtn" onclick="pick('Поиск по фото (OSINT)')"><span class="l"><span class="ic">📸</span><span>Поиск по фото</span></span><span class="st">150 ⭐</span></button>
+<button class="sbtn" onclick="pick('Анализ соцсетей')"><span class="l"><span class="ic">🔍</span><span>Анализ соцсетей</span></span><span class="st">200 ⭐</span></button>
+<button class="sbtn" onclick="pick('Деанон по номеру / почте')"><span class="l"><span class="ic">🕵️</span><span>Деанон по номеру/почте</span></span><span class="st">150 ⭐</span></button>
+<button class="sbtn" onclick="pick('Чистка негатива / удаление отзывов')"><span class="l"><span class="ic">🧹</span><span>Чистка негатива</span></span><span class="st">200 ⭐</span></button>
+<button class="sbtn" onclick="pick('Защита аккаунта / аудит безопасности')"><span class="l"><span class="ic">🛡️</span><span>Защита аккаунта</span></span><span class="st">300 ⭐</span></button>
+<button class="sbtn" onclick="pick('Консультация')"><span class="l"><span class="ic">💬</span><span>Консультация</span></span><span class="st">50 ⭐</span></button>
 </div>
+</div>
+
+<div class="cat" onclick="catToggle(this)">
+<div class="cat-h">🤖 Боты / Скрипты <span class="ar">▼</span></div>
+<div class="cat-b">
+<button class="sbtn" onclick="pick('Бот для автопостинга')"><span class="l"><span class="ic">📢</span><span>Бот для автопостинга</span></span><span class="st">400 ⭐</span></button>
+<button class="sbtn" onclick="pick('Инвайтер / рассылка')"><span class="l"><span class="ic">📨</span><span>Инвайтер / рассылка</span></span><span class="st">300 ⭐</span></button>
+<button class="sbtn" onclick="pick('Админ-бот для канала')"><span class="l"><span class="ic">⚙️</span><span>Админ-бот для канала</span></span><span class="st">400 ⭐</span></button>
+<button class="sbtn" onclick="pick('Доработка существующего бота')"><span class="l"><span class="ic">🧩</span><span>Доработка бота</span></span><span class="st">200 ⭐</span></button>
+<button class="sbtn" onclick="pick('Хостинг и настройка сервера')"><span class="l"><span class="ic">🖥️</span><span>Хостинг и сервер</span></span><span class="st">250 ⭐</span></button>
+</div>
+</div>
+
+<div class="cat" onclick="catToggle(this)">
+<div class="cat-h">⚡ Премиум <span class="ar">▼</span></div>
+<div class="cat-b">
+<button class="sbtn" onclick="pick('Пакет «Полный OSINT»')"><span class="l"><span class="ic">📦</span><span>Пакет «Полный OSINT»</span></span><span class="st">500 ⭐</span></button>
+<button class="sbtn" onclick="pick('Индивидуальный скрипт под задачу')"><span class="l"><span class="ic">⚡</span><span>Индивидуальный скрипт</span></span><span class="st">700 ⭐</span></button>
+</div>
+</div>
+
 <button class="abtn" onclick="direct()">💬 Написать напрямую</button>
 <button class="abtn" onclick="sub()">📢 Подписаться на канал</button>
 <button class="abtn" onclick="share()">📤 Поделиться приложением</button>
 </div>
+
 <div class="panel" id="p-form">
 <h1>Заказ 📝</h1>
 <p class="sub" id="ftitle">Выбрана услуга</p>
 <div class="fg"><label>Твой ник или ссылка в Telegram</label><input type="text" id="cnick" placeholder="@username"></div>
-<div class="fg"><label>Ссылка на объект / скриншот</label><input type="text" id="clink" placeholder="https://t.me/... или ссылка на скрин"></div>
+<div class="fg"><label>Ссылка на объект / скриншот</label><input type="text" id="clink" placeholder="https://t.me/..."></div>
 <div class="fg"><label>Комментарий / детали</label><textarea id="ccom" placeholder="Опиши задачу..."></textarea></div>
 <div class="urgent" id="urg" onclick="urgentToggle()">
 <input type="checkbox" id="urgChk" onclick="event.stopPropagation();urgentToggle()">
@@ -122,6 +151,7 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 <button class="submit" onclick="order()">Отправить заказ</button>
 <button class="abtn" onclick="tab('services',null)">← Назад к услугам</button>
 </div>
+
 <div class="panel" id="p-reviews">
 <h1>Отзывы ⭐</h1>
 <p class="sub">Реальные кейсы клиентов</p>
@@ -130,6 +160,7 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 <div class="rc"><div class="rt"><span class="rn">@user3</span><span class="rs">★★★★☆</span></div><div class="rx">Снос сделали быстро, результат отличный.</div><div class="rv">Услуга: Снос</div></div>
 <button class="abtn" onclick="leaveReview()">📝 Оставить отзыв</button>
 </div>
+
 <div class="panel" id="p-faq">
 <h1>FAQ ❓</h1>
 <p class="sub">Частые вопросы</p>
@@ -138,9 +169,11 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 <div class="fq"><div class="fqq" onclick="faq(this)">Как оплатить? <span class="ar">▼</span></div><div class="fqa">Telegram Stars или другой удобный способ — обсудим в личке.</div></div>
 <div class="fq"><div class="fqq" onclick="faq(this)">Есть ли гарантия? <span class="ar">▼</span></div><div class="fqa">Да, гарантия на все услуги. Если что-то не так — исправлю бесплатно.</div></div>
 </div>
+
 <div class="stats">Ты нажал на кнопку <span id="clicks">0</span> раз(а)</div>
 <div class="foot">Разработка: @RaZvRaTpov</div>
 </div>
+
 <script>
 const tg=window.Telegram.WebApp;tg.ready();tg.expand();
 const NICK='RaZvRaTpov',CH='https://t.me/Razvratttttt';
@@ -149,7 +182,7 @@ if(u){document.getElementById('uname').textContent=u.first_name+(u.last_name?' '
 setInterval(()=>{const h=new Date().getUTCHours()+3;const m=new Date().getUTCMinutes();const t=(h%24).toString().padStart(2,'0')+':'+m.toString().padStart(2,'0');document.getElementById('status').textContent='Онлайн · '+t+' МСК · отвечу быстро'},1000);
 function theme(){document.body.classList.toggle('light');document.getElementById('tbtn').textContent=document.body.classList.contains('light')?'☀️':'🌙'}
 function tab(n,e){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(e)e.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-window.addEventListener('load',()=>{document.querySelectorAll('.sbtn').forEach((b,i)=>setTimeout(()=>b.classList.add('show'),i*150))});
+function catToggle(el){el.classList.toggle('open');event.stopPropagation()}
 let cl=0;try{tg.CloudStorage.getItem('cc',(e,v)=>{if(!e&&v){cl=parseInt(v)||0;document.getElementById('clicks').textContent=cl}})}catch(e){}
 let svc='',urgent=false;
 function pick(s){svc=s;document.getElementById('ftitle').textContent='Услуга: '+s;tab('form',null);tg.HapticFeedback?.impactOccurred('light')}
