@@ -462,4 +462,40 @@
     function submitOrder() {
       const nick = document.getElementById('clientNick').value.trim();
       const comment = document.getElementById('clientComment').value.trim();
-      if (!nick
+      if (!nick) { tg.showAlert('Укажи ник или ссылку'); return; }
+
+      clicks++;
+      document.getElementById('clicks').textContent = clicks;
+      try { tg.CloudStorage.setItem(CLOUD_KEY, String(clicks)); } catch(e) {}
+
+      const msg = `Заказ: ${selectedService}\nНик: ${nick}\nКомментарий: ${comment || '—'}`;
+      const url = `https://t.me/${BOT_NICK}?text=${encodeURIComponent(msg)}`;
+      if (tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, '_blank');
+      tg.HapticFeedback?.impactOccurred('medium');
+    }
+
+    function writeDirect() {
+      const url = `https://t.me/${BOT_NICK}`;
+      if (tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, '_blank');
+    }
+
+    function subscribeChannel() {
+      if (tg.openTelegramLink) tg.openTelegramLink(CHANNEL_URL);
+      else window.open(CHANNEL_URL, '_blank');
+    }
+
+    function shareApp() {
+      const url = 'https://razvrat533962.github.io/my-miniapp/';
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('Смотри, какой крутой Mini App!')}`;
+      if (tg.openTelegramLink) tg.openTelegramLink(shareUrl);
+      else window.open(shareUrl, '_blank');
+    }
+
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
