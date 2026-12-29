@@ -13,7 +13,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .glow{position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:340px;height:340px;background:radial-gradient(circle,rgba(157,0,255,.5) 0%,transparent 70%);filter:blur(50px);z-index:0;pointer-events:none;animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.15)}}
 .wrap{position:relative;z-index:1;width:100%;max-width:380px}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 12px;background:var(--card);border:1px solid var(--br);border-radius:14px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 12px;background:var(--card);border:1px solid var(--br);border-radius:14px}
 .ava{width:42px;height:42px;border-radius:50%;border:2px solid var(--ac);box-shadow:0 0 10px var(--ac);background:var(--bg1);display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;flex-shrink:0}
 .ava img{width:100%;height:100%;object-fit:cover}
 .htext{flex:1;min-width:0}
@@ -23,6 +23,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 1.5s infinite}
 @keyframes blink{50%{opacity:.4}}
 .tbtn{background:transparent;border:1px solid var(--br);color:var(--text);font-size:17px;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.done{margin-bottom:14px;padding:9px 12px;background:linear-gradient(135deg,rgba(74,222,128,.15),rgba(157,0,255,.15));border:1px solid rgba(74,222,128,.4);border-radius:12px;text-align:center;font-size:12.5px;color:#c6ffd9;font-weight:600;text-shadow:0 0 8px rgba(74,222,128,.5)}
+.done span{color:#4ade80;font-weight:800;font-size:15px}
 .tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--card);border:1px solid var(--br);border-radius:12px;padding:4px;overflow-x:auto}
 .tab{flex:1;min-width:62px;padding:8px 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--dim);border-radius:9px;cursor:pointer;border:none;background:transparent;transition:.2s;white-space:nowrap}
 .tab.active{background:var(--ac);color:#fff;box-shadow:0 0 12px var(--ac)}
@@ -48,7 +50,12 @@ h1{text-align:center;font-size:22px;text-shadow:0 0 18px var(--ac2),0 0 36px var
 .fg label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;font-weight:600}
 .fg input,.fg textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--br);background:rgba(0,0,0,.25);color:var(--text);font-size:14px;font-family:inherit;outline:none}
 body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
-.fg textarea{resize:vertical;min-height:70px}
+.fg textarea{resize:vertical;min-height:60px}
+.urgent{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--br);border-radius:12px;margin-bottom:13px;cursor:pointer;transition:.2s}
+.urgent.on{border-color:#ffb800;box-shadow:0 0 14px rgba(255,184,0,.5);background:rgba(255,184,0,.1)}
+.urgent input{width:18px;height:18px;accent-color:#ffb800;cursor:pointer}
+.urgent .ut{flex:1;font-size:13px;color:var(--text);font-weight:600}
+.urgent .up{font-size:12.5px;color:#ffb800;font-weight:700;text-shadow:0 0 8px #ffb800}
 .submit{width:100%;padding:14px;border:none;border-radius:12px;background:var(--ac);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 0 18px var(--ac);transition:.2s;margin-top:6px}
 .submit:active{transform:scale(.97)}
 .abtn{width:100%;padding:12px;border:1px solid var(--ac);border-radius:12px;background:transparent;color:var(--ac2);font-size:13.5px;font-weight:600;cursor:pointer;margin-top:10px}
@@ -78,10 +85,11 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 <div class="htext">
 <p class="g">Добро пожаловать</p>
 <p class="n" id="uname">Гость</p>
-<div class="online"><span class="dot"></span>Онлайн · отвечаю за 15 мин</div>
+<div class="online"><span class="dot"></span><span id="status">Онлайн · отвечаю за 15 мин</span></div>
 </div>
 <button class="tbtn" onclick="theme()" id="tbtn">🌙</button>
 </div>
+<div class="done">✅ Выполнено заказов: <span>127</span></div>
 <div class="tabs">
 <button class="tab active" onclick="tab('services',this)">Услуги</button>
 <button class="tab" onclick="tab('reviews',this)">Отзывы</button>
@@ -104,7 +112,13 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 <h1>Заказ 📝</h1>
 <p class="sub" id="ftitle">Выбрана услуга</p>
 <div class="fg"><label>Твой ник или ссылка в Telegram</label><input type="text" id="cnick" placeholder="@username"></div>
+<div class="fg"><label>Ссылка на объект / скриншот</label><input type="text" id="clink" placeholder="https://t.me/... или ссылка на скрин"></div>
 <div class="fg"><label>Комментарий / детали</label><textarea id="ccom" placeholder="Опиши задачу..."></textarea></div>
+<div class="urgent" id="urg" onclick="urgentToggle()">
+<input type="checkbox" id="urgChk" onclick="event.stopPropagation();urgentToggle()">
+<span class="ut">⚡ Срочный заказ</span>
+<span class="up">+50 ⭐</span>
+</div>
 <button class="submit" onclick="order()">Отправить заказ</button>
 <button class="abtn" onclick="tab('services',null)">← Назад к услугам</button>
 </div>
@@ -114,6 +128,7 @@ body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
 <div class="rc"><div class="rt"><span class="rn">@user1</span><span class="rs">★★★★★</span></div><div class="rx">Докс выполнен за 2 дня, всё точно и быстро. Рекомендую!</div><div class="rv">Услуга: Докс</div></div>
 <div class="rc"><div class="rt"><span class="rn">@user2</span><span class="rs">★★★★★</span></div><div class="rx">Бот написан идеально, работает без сбоев. Спасибо!</div><div class="rv">Услуга: Боты/Скрипты</div></div>
 <div class="rc"><div class="rt"><span class="rn">@user3</span><span class="rs">★★★★☆</span></div><div class="rx">Снос сделали быстро, результат отличный.</div><div class="rv">Услуга: Снос</div></div>
+<button class="abtn" onclick="leaveReview()">📝 Оставить отзыв</button>
 </div>
 <div class="panel" id="p-faq">
 <h1>FAQ ❓</h1>
@@ -131,16 +146,19 @@ const tg=window.Telegram.WebApp;tg.ready();tg.expand();
 const NICK='RaZvRaTpov',CH='https://t.me/Razvratttttt';
 const u=tg.initDataUnsafe?.user;
 if(u){document.getElementById('uname').textContent=u.first_name+(u.last_name?' '+u.last_name:'');if(u.photo_url)document.getElementById('ava').innerHTML='<img src="'+u.photo_url+'">'}
+setInterval(()=>{const h=new Date().getUTCHours()+3;const m=new Date().getUTCMinutes();const t=(h%24).toString().padStart(2,'0')+':'+m.toString().padStart(2,'0');document.getElementById('status').textContent='Онлайн · '+t+' МСК · отвечу быстро'},1000);
 function theme(){document.body.classList.toggle('light');document.getElementById('tbtn').textContent=document.body.classList.contains('light')?'☀️':'🌙'}
 function tab(n,e){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(e)e.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 window.addEventListener('load',()=>{document.querySelectorAll('.sbtn').forEach((b,i)=>setTimeout(()=>b.classList.add('show'),i*150))});
 let cl=0;try{tg.CloudStorage.getItem('cc',(e,v)=>{if(!e&&v){cl=parseInt(v)||0;document.getElementById('clicks').textContent=cl}})}catch(e){}
-let svc='';
+let svc='',urgent=false;
 function pick(s){svc=s;document.getElementById('ftitle').textContent='Услуга: '+s;tab('form',null);tg.HapticFeedback?.impactOccurred('light')}
-function order(){const n=document.getElementById('cnick').value.trim(),c=document.getElementById('ccom').value.trim();if(!n){tg.showAlert('Укажи ник');return}cl++;document.getElementById('clicks').textContent=cl;try{tg.CloudStorage.setItem('cc',String(cl))}catch(e){}const m='Заказ: '+svc+'\nНик: '+n+'\nКомментарий: '+(c||'—');const url='https://t.me/'+NICK+'?text='+encodeURIComponent(m);tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank');tg.HapticFeedback?.impactOccurred('medium')}
+function urgentToggle(){urgent=!urgent;const el=document.getElementById('urg');const ch=document.getElementById('urgChk');el.classList.toggle('on',urgent);ch.checked=urgent;tg.HapticFeedback?.impactOccurred('light')}
+function order(){const n=document.getElementById('cnick').value.trim(),c=document.getElementById('ccom').value.trim(),l=document.getElementById('clink').value.trim();if(!n){tg.showAlert('Укажи ник');return}cl++;document.getElementById('clicks').textContent=cl;try{tg.CloudStorage.setItem('cc',String(cl))}catch(e){}const base=svc;const total=urgent?base+' (СРОЧНО, +50⭐)':base;const m='Заказ: '+total+'\nНик: '+n+'\nСсылка: '+(l||'—')+'\nКомментарий: '+(c||'—');const url='https://t.me/'+NICK+'?text='+encodeURIComponent(m);tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank');tg.HapticFeedback?.impactOccurred('medium')}
 function direct(){const url='https://t.me/'+NICK;tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}
 function sub(){tg.openTelegramLink?tg.openTelegramLink(CH):window.open(CH,'_blank')}
 function share(){const u='https://razvrat533962.github.io/my-miniapp/';const s='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent('Смотри, какой крутой Mini App!');tg.openTelegramLink?tg.openTelegramLink(s):window.open(s,'_blank')}
+function leaveReview(){const url='https://t.me/'+NICK+'?text='+encodeURIComponent('Хочу оставить отзыв о заказе: ');tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}
 function faq(e){e.parentElement.classList.toggle('open')}
 </script>
 </body>
