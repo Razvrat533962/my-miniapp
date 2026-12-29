@@ -7,217 +7,343 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg1: #2d0066;
+      --bg2: #1a0033;
+      --bg3: #0d001a;
+      --text: #e0b3ff;
+      --text-dim: #c48cff;
+      --accent: #9d00ff;
+      --accent2: #b84dff;
+      --card: rgba(157, 0, 255, 0.13);
+      --card-border: rgba(157, 0, 255, 0.35);
+    }
+    body.light {
+      --bg1: #f3e6ff;
+      --bg2: #e9d4ff;
+      --bg3: #dcc2ff;
+      --text: #3d0066;
+      --text-dim: #6b2fa3;
+      --accent: #9d00ff;
+      --accent2: #7a00cc;
+      --card: rgba(157, 0, 255, 0.08);
+      --card-border: rgba(157, 0, 255, 0.25);
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #2d0066 0%, #1a0033 60%, #0d001a 100%);
-      color: #e0b3ff;
+      background: radial-gradient(circle at 50% 0%, var(--bg1) 0%, var(--bg2) 60%, var(--bg3) 100%);
+      color: var(--text);
       margin: 0;
       min-height: 100vh;
-      padding: 20px;
+      padding: 18px 16px 30px;
       display: flex;
       flex-direction: column;
       align-items: center;
       overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
     }
     .glow-bg {
       position: fixed;
       top: -100px;
       left: 50%;
       transform: translateX(-50%);
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(157,0,255,0.4) 0%, transparent 70%);
-      filter: blur(40px);
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(157,0,255,0.45) 0%, transparent 70%);
+      filter: blur(45px);
       z-index: 0;
       pointer-events: none;
       animation: pulse 4s ease-in-out infinite;
     }
     @keyframes pulse {
-      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+      0%,100% { opacity:.55; transform: translateX(-50%) scale(1); }
+      50% { opacity:1; transform: translateX(-50%) scale(1.15); }
     }
-    .content {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 340px;
-    }
+    .content { position: relative; z-index: 1; width: 100%; max-width: 360px; }
+
+    /* Шапка */
     .header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 25px;
-      padding: 12px 16px;
-      background: rgba(157, 0, 255, 0.12);
-      border: 1px solid rgba(157, 0, 255, 0.3);
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px; padding: 10px 14px;
+      background: var(--card); border: 1px solid var(--card-border);
       border-radius: 14px;
     }
     .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid #9d00ff;
-      box-shadow: 0 0 12px #9d00ff;
-      background: #2d0066;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      overflow: hidden;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      background: var(--bg1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; overflow: hidden; flex-shrink: 0;
     }
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .header-text {
-      flex: 1;
-    }
-    .header-text .greeting {
-      font-size: 13px;
-      color: #c48cff;
-      margin: 0;
-    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .header-text { flex: 1; min-width: 0; }
+    .header-text .greeting { font-size: 12px; color: var(--text-dim); margin: 0; }
     .header-text .name {
-      font-size: 17px;
-      font-weight: 700;
-      color: #fff;
-      margin: 2px 0 0 0;
-      text-shadow: 0 0 10px #b84dff;
+      font-size: 16px; font-weight: 700; color: var(--text);
+      margin: 2px 0 0; text-shadow: 0 0 10px var(--accent2);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .theme-btn {
+      background: transparent; border: 1px solid var(--card-border);
+      color: var(--text); font-size: 18px; cursor: pointer;
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Заголовки */
     h1 {
-      text-align: center;
-      font-size: 26px;
-      text-shadow: 0 0 20px #b84dff, 0 0 40px #9d00ff;
-      margin: 0 0 4px 0;
-      letter-spacing: 0.5px;
+      text-align: center; font-size: 24px;
+      text-shadow: 0 0 20px var(--accent2), 0 0 40px var(--accent);
+      margin: 0 0 4px; letter-spacing: .5px;
     }
     p.subtitle {
-      text-align: center;
-      margin: 0 0 25px 0;
-      color: #c48cff;
-      font-size: 14px;
+      text-align: center; margin: 0 0 18px;
+      color: var(--text-dim); font-size: 13px;
     }
-    .buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+
+    /* Навигация */
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 18px;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 4px;
     }
+    .tab {
+      flex: 1; padding: 9px 0; text-align: center;
+      font-size: 12.5px; font-weight: 600; color: var(--text-dim);
+      border-radius: 9px; cursor: pointer; border: none;
+      background: transparent; transition: .2s;
+    }
+    .tab.active {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    /* Панели */
+    .panel { display: none; animation: fadeIn .3s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
+
+    /* Кнопки услуг */
+    .buttons { display: flex; flex-direction: column; gap: 13px; }
     .service-btn {
-      position: relative;
-      padding: 16px 18px;
-      font-size: 15px;
-      border: 2px solid #9d00ff;
-      border-radius: 14px;
-      background: rgba(157, 0, 255, 0.13);
-      color: #ffffff;
-      cursor: pointer;
-      box-shadow: 0 0 14px rgba(157, 0, 255, 0.7);
-      transition: all 0.2s ease;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 600;
-      overflow: hidden;
+      position: relative; padding: 15px 16px;
+      font-size: 14.5px; border: 2px solid var(--accent);
+      border-radius: 14px; background: var(--card);
+      color: var(--text); cursor: pointer;
+      box-shadow: 0 0 14px rgba(157,0,255,.55);
+      transition: all .2s ease;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 600; overflow: hidden;
       animation: glow 3s ease-in-out infinite;
+      opacity: 0; transform: translateY(10px);
     }
-    .service-btn:nth-child(1) { animation-delay: 0s; }
-    .service-btn:nth-child(2) { animation-delay: 0.4s; }
-    .service-btn:nth-child(3) { animation-delay: 0.8s; }
-    .service-btn:nth-child(4) { animation-delay: 1.2s; }
+    .service-btn.show { opacity: 1; transform: translateY(0); transition: opacity .4s, transform .4s; }
+    .service-btn:nth-child(1){animation-delay:0s;}
+    .service-btn:nth-child(2){animation-delay:.4s;}
+    .service-btn:nth-child(3){animation-delay:.8s;}
+    .service-btn:nth-child(4){animation-delay:1.2s;}
     @keyframes glow {
-      0%, 100% { box-shadow: 0 0 12px rgba(157,0,255,0.6); }
-      50% { box-shadow: 0 0 24px rgba(184,77,255,0.95), 0 0 40px rgba(157,0,255,0.5); }
+      0%,100% { box-shadow: 0 0 12px rgba(157,0,255,.55); }
+      50% { box-shadow: 0 0 24px rgba(184,77,255,.95), 0 0 40px rgba(157,0,255,.5); }
     }
-    .service-btn:active {
-      transform: scale(0.96);
-      background: rgba(157, 0, 255, 0.35);
-      box-shadow: 0 0 30px #b84dff, 0 0 60px #9d00ff;
-    }
-    .service-btn .label {
-      text-align: left;
-    }
+    .service-btn:active { transform: scale(.96); background: rgba(157,0,255,.32); }
+    .service-btn .left { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .service-btn .icon { font-size: 20px; }
     .service-btn .stars {
-      color: #ffd700;
-      font-size: 14px;
-      text-shadow: 0 0 8px #ffd700;
-      white-space: nowrap;
-      margin-left: 10px;
+      color: #ffd700; font-size: 13.5px;
+      text-shadow: 0 0 8px #ffd700; white-space: nowrap; margin-left: 8px;
     }
-    .service-btn::after {
-      content: '→';
-      position: absolute;
-      right: 12px;
-      opacity: 0;
-      transition: 0.25s;
+
+    /* Форма */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 12.5px; color: var(--text-dim);
+      margin-bottom: 6px; font-weight: 600;
     }
-    .service-btn:active::after {
-      opacity: 1;
-      right: 8px;
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(0,0,0,.25); color: var(--text);
+      font-size: 14px; font-family: inherit; outline: none;
     }
+    body.light .form-group input,
+    body.light .form-group textarea,
+    body.light .form-group select { background: rgba(255,255,255,.6); }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+    .submit-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: var(--accent); color: #fff; font-size: 15px;
+      font-weight: 700; cursor: pointer;
+      box-shadow: 0 0 18px var(--accent);
+      transition: .2s; margin-top: 6px;
+    }
+    .submit-btn:active { transform: scale(.97); }
+
+    /* Карточки отзывов */
+    .review-card {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    }
+    .review-card .r-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px;
+    }
+    .review-card .r-name { font-weight: 700; font-size: 13.5px; color: var(--text); }
+    .review-card .r-stars { color: #ffd700; font-size: 12px; }
+    .review-card .r-text { font-size: 13px; color: var(--text-dim); line-height: 1.45; }
+    .review-card .r-service { font-size: 11px; color: var(--accent2); margin-top: 6px; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+    }
+    .faq-q {
+      padding: 13px 14px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      color: var(--text);
+    }
+    .faq-q span.arrow { transition: .25s; font-size: 12px; color: var(--accent2); }
+    .faq-item.open .faq-q span.arrow { transform: rotate(180deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height .35s ease;
+      padding: 0 14px; font-size: 12.5px; color: var(--text-dim); line-height: 1.5;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 13px; }
+
+    /* Мелкие элементы */
     .stats {
-      margin-top: 25px;
-      text-align: center;
-      font-size: 12px;
-      color: #9a7bbd;
-      padding: 10px;
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 10px;
-      border: 1px solid rgba(157, 0, 255, 0.2);
+      margin-top: 20px; text-align: center; font-size: 12px; color: var(--text-dim);
+      padding: 10px; background: rgba(0,0,0,.22);
+      border-radius: 10px; border: 1px solid var(--card-border);
     }
-    .stats span {
-      color: #b84dff;
-      font-weight: 700;
+    .stats span { color: var(--accent2); font-weight: 700; }
+    .footer { margin-top: 14px; text-align: center; font-size: 11px; color: var(--text-dim); opacity:.75; }
+    .share-btn {
+      width: 100%; margin-top: 14px; padding: 12px;
+      border: 1px solid var(--accent); border-radius: 12px;
+      background: transparent; color: var(--accent2);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
     }
-    .footer {
-      margin-top: 15px;
-      text-align: center;
-      font-size: 11px;
-      color: #6d5590;
-    }
+    .share-btn:active { background: var(--card); }
   </style>
 </head>
 <body>
   <div class="glow-bg"></div>
 
   <div class="content">
+    <!-- Шапка -->
     <div class="header">
       <div class="avatar" id="avatar">👤</div>
       <div class="header-text">
         <p class="greeting">Добро пожаловать</p>
         <p class="name" id="username">Гость</p>
       </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
     </div>
 
-    <h1>Услуги 🔮</h1>
-    <p class="subtitle">Выбери услугу — откроется чат</p>
-
-    <div class="buttons">
-      <button class="service-btn" onclick="order('Докс')">
-        <span class="label">Докс</span>
-        <span class="stars">50 ⭐</span>
-      </button>
-      <button class="service-btn" onclick="order('Сват')">
-        <span class="label">Сват</span>
-        <span class="stars">250 ⭐</span>
-      </button>
-      <button class="service-btn" onclick="order('Снос')">
-        <span class="label">Снос</span>
-        <span class="stars">100 ⭐</span>
-      </button>
-      <button class="service-btn" onclick="order('Написание ботов/Скриптов')">
-        <span class="label">Написание ботов/Скриптов</span>
-        <span class="stars">500 ⭐</span>
-      </button>
+    <!-- Навигация -->
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('services', this)">Услуги</button>
+      <button class="tab" onclick="showTab('reviews', this)">Отзывы</button>
+      <button class="tab" onclick="showTab('faq', this)">FAQ</button>
     </div>
 
-    <div class="stats">
-      Ты нажал на кнопку <span id="clicks">0</span> раз(а)
+    <!-- Панель: Услуги -->
+    <div class="panel active" id="panel-services">
+      <h1>Услуги 🔮</h1>
+      <p class="subtitle">Выбери услугу — откроется форма заказа</p>
+      <div class="buttons">
+        <button class="service-btn" onclick="selectService('Докс')">
+          <span class="left"><span class="icon">👁️</span><span>Докс</span></span>
+          <span class="stars">50 ⭐</span>
+        </button>
+        <button class="service-btn" onclick="selectService('Сват')">
+          <span class="left"><span class="icon">🔗</span><span>Сват</span></span>
+          <span class="stars">250 ⭐</span>
+        </button>
+        <button class="service-btn" onclick="selectService('Снос')">
+          <span class="left"><span class="icon">💣</span><span>Снос</span></span>
+          <span class="stars">100 ⭐</span>
+        </button>
+        <button class="service-btn" onclick="selectService('Написание ботов/Скриптов')">
+          <span class="left"><span class="icon">🤖</span><span>Боты/Скрипты</span></span>
+          <span class="stars">500 ⭐</span>
+        </button>
+      </div>
+      <button class="share-btn" onclick="shareApp()">📤 Поделиться приложением</button>
     </div>
 
-    <div class="footer">
-      Разработка: @RaZvRaTpov
+    <!-- Панель: Форма заказа -->
+    <div class="panel" id="panel-form">
+      <h1>Заказ 📝</h1>
+      <p class="subtitle" id="formServiceTitle">Выбрана услуга</p>
+      <div class="form-group">
+        <label>Твой ник или ссылка в Telegram</label>
+        <input type="text" id="clientNick" placeholder="@username">
+      </div>
+      <div class="form-group">
+        <label>Комментарий / детали</label>
+        <textarea id="clientComment" placeholder="Опиши задачу..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitOrder()">Отправить заказ</button>
+      <button class="share-btn" onclick="showTab('services', document.querySelector('.tab'))">← Назад к услугам</button>
     </div>
+
+    <!-- Панель: Отзывы -->
+    <div class="panel" id="panel-reviews">
+      <h1>Отзывы ⭐</h1>
+      <p class="subtitle">Реальные кейсы клиентов</p>
+      <div class="review-card">
+        <div class="r-top"><span class="r-name">@user1</span><span class="r-stars">★★★★★</span></div>
+        <div class="r-text">Докс выполнен за 2 дня, всё точно и быстро. Рекомендую!</div>
+        <div class="r-service">Услуга: Докс</div>
+      </div>
+      <div class="review-card">
+        <div class="r-top"><span class="r-name">@user2</span><span class="r-stars">★★★★★</span></div>
+        <div class="r-text">Бот написан идеально, работает без сбоев. Спасибо!</div>
+        <div class="r-service">Услуга: Боты/Скрипты</div>
+      </div>
+      <div class="review-card">
+        <div class="r-top"><span class="r-name">@user3</span><span class="r-stars">★★★★☆</span></div>
+        <div class="r-text">Снос сделали быстро, результат отличный.</div>
+        <div class="r-service">Услуга: Снос</div>
+      </div>
+    </div>
+
+    <!-- Панель: FAQ -->
+    <div class="panel" id="panel-faq">
+      <h1>FAQ ❓</h1>
+      <p class="subtitle">Частые вопросы</p>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Как заказать услугу? <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">Выбери услугу на вкладке «Услуги», заполни форму — заказ придёт мне в личку. Я свяжусь с тобой.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Сколько ждать выполнение? <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">Обычно от 1 до 3 дней в зависимости от сложности. Точный срок скажу после обсуждения.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Что входит в услугу? <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">Каждая услуга обсуждается индивидуально. Напиши в личку — расскажу подробнее.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Как оплатить? <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">Оплата в Telegram Stars или другим удобным способом — обсудим в личке.</div>
+      </div>
+    </div>
+
+    <div class="stats">Ты нажал на кнопку <span id="clicks">0</span> раз(а)</div>
+    <div class="footer">Разработка: @RaZvRaTpov</div>
   </div>
 
   <script>
@@ -225,74 +351,90 @@
     tg.ready();
     tg.expand();
 
-    // Показываем имя и аватарку пользователя
+    // Имя и аватарка
     const user = tg.initDataUnsafe?.user;
     if (user) {
       document.getElementById('username').textContent =
         `${user.first_name}${user.last_name ? ' ' + user.last_name : ''}`;
-
       if (user.photo_url) {
         document.getElementById('avatar').innerHTML =
           `<img src="${user.photo_url}" alt="avatar">`;
       }
     }
 
-    // Счётчик кликов в Telegram Cloud (сохраняется между сессиями)
+    // Тема
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      const btn = document.getElementById('themeBtn');
+      btn.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+    }
+
+    // Вкладки
+    function showTab(name, el) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    // Анимация появления кнопок
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.service-btn').forEach((btn, i) => {
+        setTimeout(() => btn.classList.add('show'), i * 150);
+      });
+    });
+
+    // Счётчик кликов (CloudStorage)
     const CLOUD_KEY = 'click_counter';
     let clicks = 0;
+    try {
+      tg.CloudStorage.getItem(CLOUD_KEY, (err, val) => {
+        if (!err && val) {
+          clicks = parseInt(val, 10) || 0;
+          document.getElementById('clicks').textContent = clicks;
+        }
+      });
+    } catch(e) {}
 
-    async function loadClicks() {
-      try {
-        tg.CloudStorage.getItem(CLOUD_KEY, (err, value) => {
-          if (!err && value) {
-            clicks = parseInt(value, 10) || 0;
-            document.getElementById('clicks').textContent = clicks;
-          }
-        });
-      } catch (e) {
-        console.log('CloudStorage недоступен');
-      }
-    }
-
-    function saveClicks() {
-      try {
-        tg.CloudStorage.setItem(CLOUD_KEY, String(clicks));
-      } catch (e) {}
-    }
-
-    loadClicks();
-
-    function order(service) {
-      // Увеличиваем счётчик
-      clicks++;
-      document.getElementById('clicks').textContent = clicks;
-      saveClicks();
-
-      // Открываем чат с тобой и подставляем сообщение
-      const message = encodeURIComponent(`Хочу заказать: ${service}`);
-      const url = `https://t.me/RaZvRaTpov?text=${message}`;
-
-      if (tg.openTelegramLink) {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, '_blank');
-      }
-
+    let selectedService = '';
+    function selectService(service) {
+      selectedService = service;
+      document.getElementById('formServiceTitle').textContent = 'Услуга: ' + service;
+      showTab('form', null);
       tg.HapticFeedback?.impactOccurred('light');
     }
 
-    // Долгое нажатие на кнопку — копируем ник
-    let pressTimer;
-    document.querySelectorAll('.service-btn').forEach(btn => {
-      btn.addEventListener('touchstart', () => {
-        pressTimer = setTimeout(() => {
-          navigator.clipboard.writeText('@RaZvRaTpov');
-          tg.showAlert('Ник @RaZvRaTpov скопирован');
-        }, 700);
-      });
-      btn.addEventListener('touchend', () => clearTimeout(pressTimer));
-      btn.addEventListener('touchcancel', () => clearTimeout(pressTimer));
-    });
+    function submitOrder() {
+      const nick = document.getElementById('clientNick').value.trim();
+      const comment = document.getElementById('clientComment').value.trim();
+      if (!nick) {
+        tg.showAlert('Укажи ник или ссылку');
+        return;
+      }
+
+      clicks++;
+      document.getElementById('clicks').textContent = clicks;
+      try { tg.CloudStorage.setItem(CLOUD_KEY, String(clicks)); } catch(e) {}
+
+      const msg = `Заказ: ${selectedService}\nНик: ${nick}\nКомментарий: ${comment || '—'}`;
+      const url = `https://t.me/RaZvRaTpov?text=${encodeURIComponent(msg)}`;
+      if (tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, '_blank');
+      tg.HapticFeedback?.impactOccurred('medium');
+    }
+
+    // FAQ
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    // Поделиться
+    function shareApp() {
+      const url = 'https://razvrat533962.github.io/my-miniapp/';
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('Смотри, какой крутой Mini App!')}`;
+      if (tg.openTelegramLink) tg.openTelegramLink(shareUrl);
+      else window.open(shareUrl, '_blank');
+    }
   </script>
 </body>
 </html>
