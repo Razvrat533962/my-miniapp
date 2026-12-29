@@ -1,501 +1,147 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RaZvRaT Services</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    :root {
-      --bg1: #2d0066; --bg2: #1a0033; --bg3: #0d001a;
-      --text: #e0b3ff; --text-dim: #c48cff;
-      --accent: #9d00ff; --accent2: #b84dff;
-      --card: rgba(157, 0, 255, 0.13);
-      --card-border: rgba(157, 0, 255, 0.35);
-    }
-    body.light {
-      --bg1: #f3e6ff; --bg2: #e9d4ff; --bg3: #dcc2ff;
-      --text: #3d0066; --text-dim: #6b2fa3;
-      --accent: #9d00ff; --accent2: #7a00cc;
-      --card: rgba(157, 0, 255, 0.08);
-      --card-border: rgba(157, 0, 255, 0.25);
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: radial-gradient(circle at 50% 0%, var(--bg1) 0%, var(--bg2) 60%, var(--bg3) 100%);
-      color: var(--text); margin: 0; min-height: 100vh;
-      padding: 16px 14px 30px; display: flex; flex-direction: column;
-      align-items: center; overflow-x: hidden;
-      transition: background .4s, color .4s;
-    }
-    .glow-bg {
-      position: fixed; top: -100px; left: 50%;
-      transform: translateX(-50%);
-      width: 340px; height: 340px;
-      background: radial-gradient(circle, rgba(157,0,255,.5) 0%, transparent 70%);
-      filter: blur(50px); z-index: 0; pointer-events: none;
-      animation: pulse 4s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%,100%{opacity:.55;transform:translateX(-50%) scale(1);}
-      50%{opacity:1;transform:translateX(-50%) scale(1.15);}
-    }
-    .content { position: relative; z-index: 1; width: 100%; max-width: 380px; }
-
-    /* Баннер */
-    .banner {
-      border-radius: 16px; overflow: hidden; margin-bottom: 14px;
-      border: 1px solid var(--card-border);
-      position: relative; height: 110px;
-      background: linear-gradient(135deg, #4b0082, #9d00ff, #4b0082);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 25px rgba(157,0,255,.5);
-    }
-    .banner::before {
-      content:''; position:absolute; inset:0;
-      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.15), transparent 60%);
-    }
-    .banner-logo { font-size: 34px; z-index: 1; margin-right: 12px; filter: drop-shadow(0 0 10px #fff); }
-    .banner-text { z-index: 1; text-align: left; }
-    .banner-text h2 { margin: 0; font-size: 17px; color: #fff; text-shadow: 0 0 12px #fff; letter-spacing: 1px; }
-    .banner-text p { margin: 2px 0 0; font-size: 11px; color: #e0b3ff; letter-spacing: .5px; }
-
-    /* Шапка пользователя */
-    .header {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 14px; padding: 10px 12px;
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 14px;
-    }
-    .avatar {
-      width: 42px; height: 42px; border-radius: 50%;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      background: var(--bg1);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; overflow: hidden; flex-shrink: 0;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .header-text { flex: 1; min-width: 0; }
-    .header-text .greeting { font-size: 11px; color: var(--text-dim); margin: 0; }
-    .header-text .name {
-      font-size: 15px; font-weight: 700; color: var(--text);
-      margin: 2px 0 0; text-shadow: 0 0 10px var(--accent2);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .online-badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 10px; color: #7dff7d; margin-top: 3px;
-    }
-    .online-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #4ade80; box-shadow: 0 0 8px #4ade80;
-      animation: blink 1.5s infinite;
-    }
-    @keyframes blink { 50% { opacity: .4; } }
-    .theme-btn {
-      background: transparent; border: 1px solid var(--card-border);
-      color: var(--text); font-size: 17px; cursor: pointer;
-      width: 36px; height: 36px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    /* Навигация */
-    .tabs {
-      display: flex; gap: 6px; margin-bottom: 16px;
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 12px; padding: 4px; overflow-x: auto;
-    }
-    .tab {
-      flex: 1; min-width: 62px; padding: 8px 0; text-align: center;
-      font-size: 11.5px; font-weight: 600; color: var(--text-dim);
-      border-radius: 9px; cursor: pointer; border: none;
-      background: transparent; transition: .2s; white-space: nowrap;
-    }
-    .tab.active { background: var(--accent); color: #fff; box-shadow: 0 0 12px var(--accent); }
-
-    /* Панели */
-    .panel { display: none; animation: fadeIn .3s ease; }
-    .panel.active { display: block; }
-    @keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
-    h1 {
-      text-align: center; font-size: 22px;
-      text-shadow: 0 0 18px var(--accent2), 0 0 36px var(--accent);
-      margin: 0 0 4px; letter-spacing: .5px;
-    }
-    p.subtitle { text-align: center; margin: 0 0 16px; color: var(--text-dim); font-size: 12.5px; }
-
-    /* Обо мне */
-    .about-card {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 14px; padding: 16px; margin-bottom: 14px;
-    }
-    .about-card h3 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
-    .about-card p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; color: var(--text-dim); }
-    .about-features {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;
-    }
-    .about-feature {
-      background: rgba(157,0,255,.1); border: 1px solid var(--card-border);
-      border-radius: 10px; padding: 8px 10px; font-size: 11.5px;
-      text-align: center; color: var(--text);
-    }
-
-    /* Кнопки услуг */
-    .buttons { display: flex; flex-direction: column; gap: 12px; }
-    .service-btn {
-      position: relative; padding: 15px 14px; font-size: 14px;
-      border: 2px solid transparent; border-radius: 14px;
-      color: #fff; cursor: pointer; transition: all .2s ease;
-      display: flex; justify-content: space-between; align-items: center;
-      font-weight: 600; overflow: hidden;
-      opacity: 0; transform: translateY(10px);
-      box-shadow: 0 0 14px rgba(157,0,255,.5);
-      animation: glow 3s ease-in-out infinite;
-    }
-    .service-btn.show { opacity: 1; transform: translateY(0); transition: opacity .4s, transform .4s; }
-    .service-btn:nth-child(1){animation-delay:0s;}
-    .service-btn:nth-child(2){animation-delay:.3s;}
-    .service-btn:nth-child(3){animation-delay:.6s;}
-    .service-btn:nth-child(4){animation-delay:.9s;}
-    @keyframes glow {
-      0%,100%{box-shadow:0 0 12px rgba(157,0,255,.5);}
-      50%{box-shadow:0 0 24px rgba(184,77,255,.95),0 0 40px rgba(157,0,255,.5);}
-    }
-    .service-btn:active { transform: scale(.96); }
-    .service-btn .left { display: flex; align-items: center; gap: 10px; text-align: left; }
-    .service-btn .icon { font-size: 20px; }
-    .service-btn .stars {
-      color: #ffd700; font-size: 13px; text-shadow: 0 0 8px #ffd700;
-      white-space: nowrap; margin-left: 8px;
-    }
-    /* градиенты */
-    .grad-1 { background: linear-gradient(135deg, #6a00b8, #b84dff); }
-    .grad-2 { background: linear-gradient(135deg, #0044b8, #4d9dff); }
-    .grad-3 { background: linear-gradient(135deg, #b8004d, #ff4d7d); }
-    .grad-4 { background: linear-gradient(135deg, #00b86a, #4dffb8); }
-
-    /* Форма */
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 6px; font-weight: 600; }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: rgba(0,0,0,.25); color: var(--text);
-      font-size: 14px; font-family: inherit; outline: none;
-    }
-    body.light .form-group input,
-    body.light .form-group textarea,
-    body.light .form-group select { background: rgba(255,255,255,.6); }
-    .form-group textarea { resize: vertical; min-height: 70px; }
-    .submit-btn {
-      width: 100%; padding: 14px; border: none; border-radius: 12px;
-      background: var(--accent); color: #fff; font-size: 15px;
-      font-weight: 700; cursor: pointer; box-shadow: 0 0 18px var(--accent);
-      transition: .2s; margin-top: 6px;
-    }
-    .submit-btn:active { transform: scale(.97); }
-
-    /* Кнопки действий */
-    .action-btn {
-      width: 100%; padding: 12px; border: 1px solid var(--accent);
-      border-radius: 12px; background: transparent; color: var(--accent2);
-      font-size: 13.5px; font-weight: 600; cursor: pointer; margin-top: 10px;
-    }
-    .action-btn:active { background: var(--card); }
-
-    /* Отзывы */
-    .review-card {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
-    }
-    .review-card .r-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .review-card .r-name { font-weight: 700; font-size: 13px; color: var(--text); }
-    .review-card .r-stars { color: #ffd700; font-size: 12px; }
-    .review-card .r-text { font-size: 12.5px; color: var(--text-dim); line-height: 1.45; }
-    .review-card .r-service { font-size: 10.5px; color: var(--accent2); margin-top: 6px; }
-
-    /* FAQ */
-    .faq-item {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 12px; margin-bottom: 10px; overflow: hidden;
-    }
-    .faq-q {
-      padding: 13px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; color: var(--text);
-    }
-    .faq-q span.arrow { transition: .25s; font-size: 11px; color: var(--accent2); }
-    .faq-item.open .faq-q span.arrow { transform: rotate(180deg); }
-    .faq-a {
-      max-height: 0; overflow: hidden; transition: max-height .35s ease;
-      padding: 0 14px; font-size: 12px; color: var(--text-dim); line-height: 1.5;
-    }
-    .faq-item.open .faq-a { max-height: 320px; padding-bottom: 13px; }
-
-    /* История */
-    .history-item {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
-      font-size: 12px; color: var(--text-dim);
-      display: flex; justify-content: space-between;
-    }
-    .history-item span:first-child { color: var(--text); font-weight: 600; }
-
-    .stats {
-      margin-top: 18px; text-align: center; font-size: 11.5px;
-      color: var(--text-dim); padding: 9px; background: rgba(0,0,0,.22);
-      border-radius: 10px; border: 1px solid var(--card-border);
-    }
-    .stats span { color: var(--accent2); font-weight: 700; }
-    .footer { margin-top: 12px; text-align: center; font-size: 10.5px; color: var(--text-dim); opacity:.75; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RaZvRaT Services</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg1:#2d0066;--bg2:#1a0033;--bg3:#0d001a;--text:#e0b3ff;--dim:#c48cff;--ac:#9d00ff;--ac2:#b84dff;--card:rgba(157,0,255,.13);--br:rgba(157,0,255,.35)}
+body.light{--bg1:#f3e6ff;--bg2:#e9d4ff;--bg3:#dcc2ff;--text:#3d0066;--dim:#6b2fa3;--ac:#9d00ff;--ac2:#7a00cc;--card:rgba(157,0,255,.08);--br:rgba(157,0,255,.25)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:radial-gradient(circle at 50% 0%,var(--bg1) 0%,var(--bg2) 60%,var(--bg3) 100%);color:var(--text);margin:0;min-height:100vh;padding:16px 14px 30px;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;transition:background .4s,color .4s}
+.glow{position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:340px;height:340px;background:radial-gradient(circle,rgba(157,0,255,.5) 0%,transparent 70%);filter:blur(50px);z-index:0;pointer-events:none;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.15)}}
+.wrap{position:relative;z-index:1;width:100%;max-width:380px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 12px;background:var(--card);border:1px solid var(--br);border-radius:14px}
+.ava{width:42px;height:42px;border-radius:50%;border:2px solid var(--ac);box-shadow:0 0 10px var(--ac);background:var(--bg1);display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;flex-shrink:0}
+.ava img{width:100%;height:100%;object-fit:cover}
+.htext{flex:1;min-width:0}
+.htext .g{font-size:11px;color:var(--dim);margin:0}
+.htext .n{font-size:15px;font-weight:700;color:var(--text);margin:2px 0 0;text-shadow:0 0 10px var(--ac2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.online{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#7dff7d;margin-top:3px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.4}}
+.tbtn{background:transparent;border:1px solid var(--br);color:var(--text);font-size:17px;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--card);border:1px solid var(--br);border-radius:12px;padding:4px;overflow-x:auto}
+.tab{flex:1;min-width:62px;padding:8px 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--dim);border-radius:9px;cursor:pointer;border:none;background:transparent;transition:.2s;white-space:nowrap}
+.tab.active{background:var(--ac);color:#fff;box-shadow:0 0 12px var(--ac)}
+.panel{display:none;animation:fade .3s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+h1{text-align:center;font-size:22px;text-shadow:0 0 18px var(--ac2),0 0 36px var(--ac);margin:0 0 4px;letter-spacing:.5px}
+.sub{text-align:center;margin:0 0 16px;color:var(--dim);font-size:12.5px}
+.btns{display:flex;flex-direction:column;gap:12px}
+.sbtn{position:relative;padding:15px 14px;font-size:14px;border:2px solid transparent;border-radius:14px;color:#fff;cursor:pointer;transition:all .2s ease;display:flex;justify-content:space-between;align-items:center;font-weight:600;overflow:hidden;opacity:0;transform:translateY(10px);box-shadow:0 0 14px rgba(157,0,255,.5);animation:glow 3s ease-in-out infinite}
+.sbtn.show{opacity:1;transform:translateY(0);transition:opacity .4s,transform .4s}
+.sbtn:nth-child(1){animation-delay:0s}.sbtn:nth-child(2){animation-delay:.3s}.sbtn:nth-child(3){animation-delay:.6s}.sbtn:nth-child(4){animation-delay:.9s}
+@keyframes glow{0%,100%{box-shadow:0 0 12px rgba(157,0,255,.5)}50%{box-shadow:0 0 24px rgba(184,77,255,.95),0 0 40px rgba(157,0,255,.5)}}
+.sbtn:active{transform:scale(.96)}
+.sbtn .l{display:flex;align-items:center;gap:10px;text-align:left}
+.sbtn .ic{font-size:20px}
+.sbtn .st{color:#ffd700;font-size:13px;text-shadow:0 0 8px #ffd700;white-space:nowrap;margin-left:8px}
+.g1{background:linear-gradient(135deg,#6a00b8,#b84dff)}
+.g2{background:linear-gradient(135deg,#0044b8,#4d9dff)}
+.g3{background:linear-gradient(135deg,#b8004d,#ff4d7d)}
+.g4{background:linear-gradient(135deg,#00b86a,#4dffb8)}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;font-weight:600}
+.fg input,.fg textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--br);background:rgba(0,0,0,.25);color:var(--text);font-size:14px;font-family:inherit;outline:none}
+body.light .fg input,body.light .fg textarea{background:rgba(255,255,255,.6)}
+.fg textarea{resize:vertical;min-height:70px}
+.submit{width:100%;padding:14px;border:none;border-radius:12px;background:var(--ac);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 0 18px var(--ac);transition:.2s;margin-top:6px}
+.submit:active{transform:scale(.97)}
+.abtn{width:100%;padding:12px;border:1px solid var(--ac);border-radius:12px;background:transparent;color:var(--ac2);font-size:13.5px;font-weight:600;cursor:pointer;margin-top:10px}
+.abtn:active{background:var(--card)}
+.rc{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rc .rt{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rc .rn{font-weight:700;font-size:13px;color:var(--text)}
+.rc .rs{color:#ffd700;font-size:12px}
+.rc .rx{font-size:12.5px;color:var(--dim);line-height:1.45}
+.rc .rv{font-size:10.5px;color:var(--ac2);margin-top:6px}
+.fq{background:var(--card);border:1px solid var(--br);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.fqq{padding:13px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text)}
+.fqq .ar{transition:.25s;font-size:11px;color:var(--ac2)}
+.fq.open .fqq .ar{transform:rotate(180deg)}
+.fqa{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 14px;font-size:12px;color:var(--dim);line-height:1.5}
+.fq.open .fqa{max-height:320px;padding-bottom:13px}
+.stats{margin-top:18px;text-align:center;font-size:11.5px;color:var(--dim);padding:9px;background:rgba(0,0,0,.22);border-radius:10px;border:1px solid var(--br)}
+.stats span{color:var(--ac2);font-weight:700}
+.foot{margin-top:12px;text-align:center;font-size:10.5px;color:var(--dim);opacity:.75}
+</style>
 </head>
 <body>
-  <div class="glow-bg"></div>
-
-  <div class="content">
-    <!-- Баннер -->
-    <div class="banner">
-      <div class="banner-logo">🕷️</div>
-      <div class="banner-text">
-        <h2>RaZvRaT</h2>
-        <p>OSINT · DEANON · LOGS</p>
-      </div>
-    </div>
-
-    <!-- Шапка -->
-    <div class="header">
-      <div class="avatar" id="avatar">👤</div>
-      <div class="header-text">
-        <p class="greeting">Добро пожаловать</p>
-        <p class="name" id="username">Гость</p>
-        <div class="online-badge"><span class="online-dot"></span>Онлайн · отвечаю за 15 мин</div>
-      </div>
-      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-    </div>
-
-    <!-- Навигация -->
-    <div class="tabs">
-      <button class="tab active" onclick="showTab('services', this)">Услуги</button>
-      <button class="tab" onclick="showTab('about', this)">Обо мне</button>
-      <button class="tab" onclick="showTab('reviews', this)">Отзывы</button>
-      <button class="tab" onclick="showTab('faq', this)">FAQ</button>
-    </div>
-
-    <!-- Услуги -->
-    <div class="panel active" id="panel-services">
-      <h1>Услуги 🔮</h1>
-      <p class="subtitle">Выбери услугу — откроется форма заказа</p>
-      <div class="buttons">
-        <button class="service-btn grad-1" onclick="selectService('Докс')">
-          <span class="left"><span class="icon">👁️</span><span>Докс</span></span>
-          <span class="stars">50 ⭐</span>
-        </button>
-        <button class="service-btn grad-2" onclick="selectService('Сват')">
-          <span class="left"><span class="icon">🔗</span><span>Сват</span></span>
-          <span class="stars">250 ⭐</span>
-        </button>
-        <button class="service-btn grad-3" onclick="selectService('Снос')">
-          <span class="left"><span class="icon">💣</span><span>Снос</span></span>
-          <span class="stars">100 ⭐</span>
-        </button>
-        <button class="service-btn grad-4" onclick="selectService('Написание ботов/Скриптов')">
-          <span class="left"><span class="icon">🤖</span><span>Боты/Скрипты</span></span>
-          <span class="stars">500 ⭐</span>
-        </button>
-      </div>
-      <button class="action-btn" onclick="writeDirect()">💬 Написать напрямую</button>
-      <button class="action-btn" onclick="subscribeChannel()">📢 Подписаться на канал</button>
-      <button class="action-btn" onclick="shareApp()">📤 Поделиться приложением</button>
-    </div>
-
-    <!-- Форма -->
-    <div class="panel" id="panel-form">
-      <h1>Заказ 📝</h1>
-      <p class="subtitle" id="formServiceTitle">Выбрана услуга</p>
-      <div class="form-group">
-        <label>Твой ник или ссылка в Telegram</label>
-        <input type="text" id="clientNick" placeholder="@username">
-      </div>
-      <div class="form-group">
-        <label>Комментарий / детали</label>
-        <textarea id="clientComment" placeholder="Опиши задачу..."></textarea>
-      </div>
-      <button class="submit-btn" onclick="submitOrder()">Отправить заказ</button>
-      <button class="action-btn" onclick="showTab('services', null)">← Назад к услугам</button>
-    </div>
-
-    <!-- Обо мне -->
-    <div class="panel" id="panel-about">
-      <h1>Обо мне 👤</h1>
-      <div class="about-card">
-        <h3>🕷️ RaZvRaT</h3>
-        <p>Занимаюсь OSINT, деаноном, сносом и разработкой Telegram-ботов. Работаю быстро, конфиденциально и с гарантией.</p>
-        <p>Все заказы обсуждаются индивидуально — пиши, договоримся.</p>
-        <div class="about-features">
-          <div class="about-feature">⚡ Быстро<br>1–3 дня</div>
-          <div class="about-feature">🔒 Конфиденциально</div>
-          <div class="about-feature">💎 Гарантия</div>
-          <div class="about-feature">⭐ 50–500 звёзд</div>
-        </div>
-      </div>
-      <div class="about-card">
-        <h3>💳 Оплата</h3>
-        <p>Telegram Stars, крипта (USDT, BTC), карта — по договорённости.</p>
-      </div>
-      <div class="about-card">
-        <h3>📞 Контакты</h3>
-        <p>Личка: <b>@RaZvRaTpov</b></p>
-        <p>Канал: <b>@твой_канал</b> (замени на свой)</p>
-      </div>
-    </div>
-
-    <!-- Отзывы -->
-    <div class="panel" id="panel-reviews">
-      <h1>Отзывы ⭐</h1>
-      <p class="subtitle">Реальные кейсы клиентов</p>
-      <div class="review-card">
-        <div class="r-top"><span class="r-name">@user1</span><span class="r-stars">★★★★★</span></div>
-        <div class="r-text">Докс выполнен за 2 дня, всё точно и быстро. Рекомендую!</div>
-        <div class="r-service">Услуга: Докс</div>
-      </div>
-      <div class="review-card">
-        <div class="r-top"><span class="r-name">@user2</span><span class="r-stars">★★★★★</span></div>
-        <div class="r-text">Бот написан идеально, работает без сбоев. Спасибо!</div>
-        <div class="r-service">Услуга: Боты/Скрипты</div>
-      </div>
-      <div class="review-card">
-        <div class="r-top"><span class="r-name">@user3</span><span class="r-stars">★★★★☆</span></div>
-        <div class="r-text">Снос сделали быстро, результат отличный.</div>
-        <div class="r-service">Услуга: Снос</div>
-      </div>
-    </div>
-
-    <!-- FAQ -->
-    <div class="panel" id="panel-faq">
-      <h1>FAQ ❓</h1>
-      <p class="subtitle">Частые вопросы</p>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Как заказать услугу? <span class="arrow">▼</span></div>
-        <div class="faq-a">Выбери услугу на вкладке «Услуги», заполни форму — заказ придёт мне в личку. Я свяжусь с тобой.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Сколько ждать выполнение? <span class="arrow">▼</span></div>
-        <div class="faq-a">Обычно от 1 до 3 дней в зависимости от сложности. Точный срок скажу после обсуждения.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Что входит в услугу? <span class="arrow">▼</span></div>
-        <div class="faq-a">Каждая услуга обсуждается индивидуально. Напиши в личку — расскажу подробнее.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Как оплатить? <span class="arrow">▼</span></div>
-        <div class="faq-a">Оплата в Telegram Stars или другим удобным способом — обсудим в личке.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Есть ли гарантия? <span class="arrow">▼</span></div>
-        <div class="faq-a">Да, гарантия на все услуги. Если что-то не так — исправлю бесплатно.</div>
-      </div>
-    </div>
-
-    <div class="stats">Ты нажал на кнопку <span id="clicks">0</span> раз(а)</div>
-    <div class="footer">Разработка: @RaZvRaTpov</div>
-  </div>
-
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-
-    const BOT_NICK = 'RaZvRaTpov';
-    const CHANNEL_URL = 'https://t.me/твой_канал'; // замени на свой канал
-
-    const user = tg.initDataUnsafe?.user;
-    if (user) {
-      document.getElementById('username').textContent =
-        `${user.first_name}${user.last_name ? ' ' + user.last_name : ''}`;
-      if (user.photo_url) {
-        document.getElementById('avatar').innerHTML =
-          `<img src="${user.photo_url}" alt="avatar">`;
-      }
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('light');
-      document.getElementById('themeBtn').textContent =
-        document.body.classList.contains('light') ? '☀️' : '🌙';
-    }
-
-    function showTab(name, el) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('panel-' + name).classList.add('active');
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      if (el) el.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    window.addEventListener('load', () => {
-      document.querySelectorAll('.service-btn').forEach((btn, i) => {
-        setTimeout(() => btn.classList.add('show'), i * 150);
-      });
-    });
-
-    const CLOUD_KEY = 'click_counter';
-    let clicks = 0;
-    try {
-      tg.CloudStorage.getItem(CLOUD_KEY, (err, val) => {
-        if (!err && val) {
-          clicks = parseInt(val, 10) || 0;
-          document.getElementById('clicks').textContent = clicks;
-        }
-      });
-    } catch(e) {}
-
-    let selectedService = '';
-    function selectService(service) {
-      selectedService = service;
-      document.getElementById('formServiceTitle').textContent = 'Услуга: ' + service;
-      showTab('form', null);
-      tg.HapticFeedback?.impactOccurred('light');
-    }
-
-    function submitOrder() {
-      const nick = document.getElementById('clientNick').value.trim();
-      const comment = document.getElementById('clientComment').value.trim();
-      if (!nick) { tg.showAlert('Укажи ник или ссылку'); return; }
-
-      clicks++;
-      document.getElementById('clicks').textContent = clicks;
-      try { tg.CloudStorage.setItem(CLOUD_KEY, String(clicks)); } catch(e) {}
-
-      const msg = `Заказ: ${selectedService}\nНик: ${nick}\nКомментарий: ${comment || '—'}`;
-      const url = `https://t.me/${BOT_NICK}?text=${encodeURIComponent(msg)}`;
-      if (tg.openTelegramLink) tg.openTelegramLink(url);
-      else window.open(url, '_blank');
-      tg.HapticFeedback?.impactOccurred('medium');
-    }
-
-    function writeDirect() {
-      const url = `https://t.me/${BOT_NICK}`;
-      if (tg.openTelegramLink) tg.openTelegramLink(url);
-      else window.open(url, '_blank');
-    }
-
-    function subscribeChannel() {
-      if (tg.openTelegramLink) tg.openTelegramLink(CHANNEL_URL);
-      else window.open(CHANNEL_URL, '_blank');
-    }
-
-    function shareApp() {
-      const url = 'https://razvrat533962.github.io/my-miniapp/';
-      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('Смотри, какой крутой Mini App!')}`;
-      if (tg.openTelegramLink) tg.openTelegramLink(shareUrl);
-      else window.open(shareUrl, '_blank');
-    }
-
-    function toggleFaq(el) {
-      el.parentElement.classList.toggle('open');
-    }
-  </script>
+<div class="glow"></div>
+<div class="wrap">
+<div class="head">
+<div class="ava" id="ava">👤</div>
+<div class="htext">
+<p class="g">Добро пожаловать</p>
+<p class="n" id="uname">Гость</p>
+<div class="online"><span class="dot"></span>Онлайн · отвечаю за 15 мин</div>
+</div>
+<button class="tbtn" onclick="theme()" id="tbtn">🌙</button>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="tab('services',this)">Услуги</button>
+<button class="tab" onclick="tab('reviews',this)">Отзывы</button>
+<button class="tab" onclick="tab('faq',this)">FAQ</button>
+</div>
+<div class="panel active" id="p-services">
+<h1>Услуги 🔮</h1>
+<p class="sub">Выбери услугу — откроется форма заказа</p>
+<div class="btns">
+<button class="sbtn g1" onclick="pick('Докс')"><span class="l"><span class="ic">👁️</span><span>Докс</span></span><span class="st">50 ⭐</span></button>
+<button class="sbtn g2" onclick="pick('Сват')"><span class="l"><span class="ic">🔗</span><span>Сват</span></span><span class="st">250 ⭐</span></button>
+<button class="sbtn g3" onclick="pick('Снос')"><span class="l"><span class="ic">💣</span><span>Снос</span></span><span class="st">100 ⭐</span></button>
+<button class="sbtn g4" onclick="pick('Написание ботов/Скриптов')"><span class="l"><span class="ic">🤖</span><span>Боты/Скрипты</span></span><span class="st">500 ⭐</span></button>
+</div>
+<button class="abtn" onclick="direct()">💬 Написать напрямую</button>
+<button class="abtn" onclick="sub()">📢 Подписаться на канал</button>
+<button class="abtn" onclick="share()">📤 Поделиться приложением</button>
+</div>
+<div class="panel" id="p-form">
+<h1>Заказ 📝</h1>
+<p class="sub" id="ftitle">Выбрана услуга</p>
+<div class="fg"><label>Твой ник или ссылка в Telegram</label><input type="text" id="cnick" placeholder="@username"></div>
+<div class="fg"><label>Комментарий / детали</label><textarea id="ccom" placeholder="Опиши задачу..."></textarea></div>
+<button class="submit" onclick="order()">Отправить заказ</button>
+<button class="abtn" onclick="tab('services',null)">← Назад к услугам</button>
+</div>
+<div class="panel" id="p-reviews">
+<h1>Отзывы ⭐</h1>
+<p class="sub">Реальные кейсы клиентов</p>
+<div class="rc"><div class="rt"><span class="rn">@user1</span><span class="rs">★★★★★</span></div><div class="rx">Докс выполнен за 2 дня, всё точно и быстро. Рекомендую!</div><div class="rv">Услуга: Докс</div></div>
+<div class="rc"><div class="rt"><span class="rn">@user2</span><span class="rs">★★★★★</span></div><div class="rx">Бот написан идеально, работает без сбоев. Спасибо!</div><div class="rv">Услуга: Боты/Скрипты</div></div>
+<div class="rc"><div class="rt"><span class="rn">@user3</span><span class="rs">★★★★☆</span></div><div class="rx">Снос сделали быстро, результат отличный.</div><div class="rv">Услуга: Снос</div></div>
+</div>
+<div class="panel" id="p-faq">
+<h1>FAQ ❓</h1>
+<p class="sub">Частые вопросы</p>
+<div class="fq"><div class="fqq" onclick="faq(this)">Как заказать услугу? <span class="ar">▼</span></div><div class="fqa">Выбери услугу, заполни форму — заказ придёт мне в личку. Я свяжусь с тобой.</div></div>
+<div class="fq"><div class="fqq" onclick="faq(this)">Сколько ждать? <span class="ar">▼</span></div><div class="fqa">Обычно от 1 до 3 дней в зависимости от сложности.</div></div>
+<div class="fq"><div class="fqq" onclick="faq(this)">Как оплатить? <span class="ar">▼</span></div><div class="fqa">Telegram Stars или другой удобный способ — обсудим в личке.</div></div>
+<div class="fq"><div class="fqq" onclick="faq(this)">Есть ли гарантия? <span class="ar">▼</span></div><div class="fqa">Да, гарантия на все услуги. Если что-то не так — исправлю бесплатно.</div></div>
+</div>
+<div class="stats">Ты нажал на кнопку <span id="clicks">0</span> раз(а)</div>
+<div class="foot">Разработка: @RaZvRaTpov</div>
+</div>
+<script>
+const tg=window.Telegram.WebApp;tg.ready();tg.expand();
+const NICK='RaZvRaTpov',CH='https://t.me/Razvratttttt';
+const u=tg.initDataUnsafe?.user;
+if(u){document.getElementById('uname').textContent=u.first_name+(u.last_name?' '+u.last_name:'');if(u.photo_url)document.getElementById('ava').innerHTML='<img src="'+u.photo_url+'">'}
+function theme(){document.body.classList.toggle('light');document.getElementById('tbtn').textContent=document.body.classList.contains('light')?'☀️':'🌙'}
+function tab(n,e){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(e)e.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+window.addEventListener('load',()=>{document.querySelectorAll('.sbtn').forEach((b,i)=>setTimeout(()=>b.classList.add('show'),i*150))});
+let cl=0;try{tg.CloudStorage.getItem('cc',(e,v)=>{if(!e&&v){cl=parseInt(v)||0;document.getElementById('clicks').textContent=cl}})}catch(e){}
+let svc='';
+function pick(s){svc=s;document.getElementById('ftitle').textContent='Услуга: '+s;tab('form',null);tg.HapticFeedback?.impactOccurred('light')}
+function order(){const n=document.getElementById('cnick').value.trim(),c=document.getElementById('ccom').value.trim();if(!n){tg.showAlert('Укажи ник');return}cl++;document.getElementById('clicks').textContent=cl;try{tg.CloudStorage.setItem('cc',String(cl))}catch(e){}const m='Заказ: '+svc+'\nНик: '+n+'\nКомментарий: '+(c||'—');const url='https://t.me/'+NICK+'?text='+encodeURIComponent(m);tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank');tg.HapticFeedback?.impactOccurred('medium')}
+function direct(){const url='https://t.me/'+NICK;tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}
+function sub(){tg.openTelegramLink?tg.openTelegramLink(CH):window.open(CH,'_blank')}
+function share(){const u='https://razvrat533962.github.io/my-miniapp/';const s='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent('Смотри, какой крутой Mini App!');tg.openTelegramLink?tg.openTelegramLink(s):window.open(s,'_blank')}
+function faq(e){e.parentElement.classList.toggle('open')}
+</script>
 </body>
 </html>
