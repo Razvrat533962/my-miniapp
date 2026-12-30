@@ -189,4 +189,38 @@ h1{text-align:center;font-size:20px;font-weight:700;margin:0 0 4px;color:var(--t
 </div>
 <div class="stats">Ты нажал на кнопку <span id="clicks">0</span> раз(а)</div>
 <div class="foot">Разработка: @RaZvRaTpov</div>
-</div>
+</div><script>
+const tg=window.Telegram.WebApp;tg.ready();tg.expand();
+const NICK='RaZvRaTpov',CH='https://t.me/Razvratttttt';
+const u=tg.initDataUnsafe?.user;
+if(u){document.getElementById('uname').textContent=u.first_name+(u.last_name?' '+u.last_name:'');const av=document.getElementById('ava');if(u.photo_url){av.innerHTML='<img src="'+u.photo_url+'" onerror="this.parentNode.textContent=\'🕷️\'">'}else{av.textContent='🕷️'}}
+setInterval(()=>{const h=new Date().getUTCHours()+3;const m=new Date().getUTCMinutes();const t=(h%24).toString().padStart(2,'0')+':'+m.toString().padStart(2,'0');document.getElementById('status').textContent='Онлайн · '+t+' МСК · отвечу быстро'},1000);
+function theme(){document.body.classList.toggle('light');document.getElementById('tbtn').textContent=document.body.classList.contains('light')?'🌙':'☀️'}
+function tab(n,el,idx){
+  if(typeof idx!=='number'){const map={services:0,bio:1,reviews:2,faq:3,form:0};idx=map[n]!==undefined?map[n]:0}
+  if(document.getElementById('p-'+n).classList.contains('active'))return;
+  const tabsEl=document.querySelector('.tabs'),tabEls=tabsEl.querySelectorAll('.tab'),slider=document.getElementById('slider');
+  if(slider&&tabEls[idx]){const target=tabEls[idx].offsetLeft;slider.style.transform='translateX('+target+'px)'}
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const newPanel=document.getElementById('p-'+n);newPanel.classList.add('active');
+  tabEls.forEach(t=>t.classList.remove('active'));
+  if(tabEls[idx])tabEls[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function moveSlider(idx){const slider=document.getElementById('slider'),tabEls=document.querySelectorAll('.tab');if(!slider||!tabEls[idx])return;slider.style.transform='translateX('+tabEls[idx].offsetLeft+'px)'}
+function catToggle(el){el.classList.toggle('open');event.stopPropagation()}
+let cl=0;try{tg.CloudStorage.getItem('cc',(e,v)=>{if(!e&&v){cl=parseInt(v)||0;document.getElementById('clicks').textContent=cl}})}catch(e){}
+let svc='',urgent=false;
+function pick(s){svc=s;document.getElementById('ftitle').textContent='Услуга: '+s;tab('form',null,0);tg.HapticFeedback?.impactOccurred('light')}
+function urgentToggle(){urgent=!urgent;document.getElementById('urg').classList.toggle('on',urgent);document.getElementById('urgChk').checked=urgent;tg.HapticFeedback?.impactOccurred('light')}
+function order(){const n=document.getElementById('cnick').value.trim(),c=document.getElementById('ccom').value.trim(),l=document.getElementById('clink').value.trim();if(!n){tg.showAlert('Укажи ник');return}cl++;document.getElementById('clicks').textContent=cl;try{tg.CloudStorage.setItem('cc',String(cl))}catch(e){}const b=svc,t=urgent?b+' (СРОЧНО, +50⭐)':b,m='Заказ: '+t+'\nНик: '+n+'\nСсылка: '+(l||'—')+'\nКомментарий: '+(c||'—'),url='https://t.me/'+NICK+'?text='+encodeURIComponent(m);tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank');tg.HapticFeedback?.impactOccurred('medium')}
+function direct(){const url='https://t.me/'+NICK;tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}
+function sub(){tg.openTelegramLink?tg.openTelegramLink(CH):window.open(CH,'_blank')}
+function share(){const u='https://razvrat533962.github.io/my-miniapp/',s='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent('Смотри, какой крутой Mini App!');tg.openTelegramLink?tg.openTelegramLink(s):window.open(s,'_blank')}
+function leaveReview(){const url='https://t.me/'+NICK+'?text='+encodeURIComponent('Хочу оставить отзыв о заказе: ');tg.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank')}
+function faq(e){e.parentElement.classList.toggle('open')}
+window.addEventListener('load',()=>{setTimeout(()=>moveSlider(0),50)});
+window.addEventListener('resize',()=>{const active=document.querySelector('.tab.active');if(active){const idx=[...document.querySelectorAll('.tab')].indexOf(active);moveSlider(idx)}});
+</script>
+</body>
+</html>
