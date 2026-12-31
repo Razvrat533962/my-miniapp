@@ -28,6 +28,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .tbtn.on{color:var(--accent);border-color:var(--accent)}
 .done{margin-bottom:12px;padding:9px 12px;background:var(--card);border:1px solid var(--br);border-radius:10px;text-align:center;font-size:12px;color:var(--dim);font-weight:600}
 .done span{color:var(--text);font-weight:800;font-size:14px}
+.ny-banner{margin-bottom:12px;padding:12px 14px;background:linear-gradient(135deg,rgba(74,127,212,.15),rgba(157,0,255,.1));border:1px solid var(--accent);border-radius:10px;text-align:center;font-size:13px;font-weight:700;color:var(--text);letter-spacing:.5px;animation:nyGlow 2.5s ease-in-out infinite}
+@keyframes nyGlow{0%,100%{box-shadow:0 0 10px rgba(74,127,212,.3)}50%{box-shadow:0 0 20px rgba(74,127,212,.7),0 0 35px rgba(157,0,255,.3)}}
+.ny-banner span{color:var(--accent)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
+.snow span{position:absolute;top:-10px;color:#fff;opacity:.7;animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translateY(0) rotate(0);opacity:.8}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
 .tabs{position:relative;display:flex;margin-bottom:14px;background:var(--card);border:1px solid var(--br);border-radius:10px;padding:4px;overflow:hidden}
 .tab{flex:1;position:relative;z-index:2;padding:8px 0;text-align:center;font-size:11px;font-weight:600;color:var(--dim);cursor:pointer;border:none;background:transparent;transition:color .3s;white-space:nowrap}
 .tab.active{color:#fff}
@@ -93,6 +99,7 @@ h1{text-align:center;font-size:20px;font-weight:700;margin:0 0 4px;color:var(--t
 </style>
 </head>
 <body>
+<div class="snow" id="snow"></div>
 <div id="splash"><div class="s-logo">🕷️</div><div class="s-name">RaZvRaT</div><div class="s-sub">OSINT · DEANON · LOGS</div></div>
 <div class="wrap">
 <div class="head">
@@ -101,6 +108,7 @@ h1{text-align:center;font-size:20px;font-weight:700;margin:0 0 4px;color:var(--t
 <button class="tbtn" onclick="theme()" id="tbtn">☀️</button>
 </div>
 <div class="done">✅ Выполнено заказов: <span>127</span></div>
+<div class="ny-banner">🎄 С Новым <span>2027</span> годом! 🎄</div>
 <div class="tabs">
 <div class="slider" id="slider"></div>
 <button class="tab active" onclick="tab('services',this,0)">Услуги</button>
@@ -221,6 +229,20 @@ function leaveReview(){const url='https://t.me/'+NICK+'?text='+encodeURIComponen
 function faq(e){e.parentElement.classList.toggle('open')}
 window.addEventListener('load',()=>{setTimeout(()=>moveSlider(0),50)});
 window.addEventListener('resize',()=>{const active=document.querySelector('.tab.active');if(active){const idx=[...document.querySelectorAll('.tab')].indexOf(active);moveSlider(idx)}});
+/* Снежинки */
+(function(){
+  const snow=document.getElementById('snow');
+  const symbols=['❄','❅','❆','✻','✼'];
+  for(let i=0;i<25;i++){
+    const s=document.createElement('span');
+    s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(Math.random()*10+8)+'px';
+    s.style.animationDuration=(Math.random()*10+8)+'s';
+    s.style.animationDelay=(Math.random()*8)+'s';
+    snow.appendChild(s);
+  }
+})();
 </script>
 </body>
 </html>
